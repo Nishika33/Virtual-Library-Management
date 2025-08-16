@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  h1 Books
+  each b in books
+    .card
+      h3: a(href=`/books/${b.id}`)= b.title
+      p Author: #{b.author}
+      p ISBN: #{b.isbn}
+      span.badge(class=b.available ? 'available' : 'unavailable')
+        = b.available ? 'Available' : 'Checked Out'
